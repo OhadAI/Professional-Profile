@@ -82,11 +82,11 @@ Use a plain-text editor, such as Visual Studio Code. On Mac, use TextEdit's plai
 Search for the visible text and replace it. Comments beginning with `EDIT` or `IMAGE SWAP` mark the main customization points.
 
 - **Hero:** name, tagline, short introduction, and button text.
-- **About:** replace the two placeholder sentences with your 2–3 sentence bio, and remove or change the “coming soon” label.
+- **About:** the biography now reflects your CV. Edit it as your background evolves.
 - **Skills:** edit the Financial modeling and Due diligence tags.
 - **Project:** add your actual role, a short description, and approved details. The illustration is explicitly a placeholder. No role, client, location, or project outcome has been invented.
 - **Project link:** because no project URL was supplied, “Ask about this project” opens an email. Once you have a URL, replace that link's `href`, visible text, and `aria-label`. A local case study can use a relative path such as `project.html`; an external case study needs its full HTTPS address and will require internet access.
-- **Experience & education:** add graduation year and experience highlights at the marked comment. Copy the existing `education-row` structure if you want additional entries.
+- **Experience & education:** the CV-based entries include INSEAD (MBA candidate, July 2027), OPC Energy, Beta Finance, your production business, and Reichman University. Copy a `career-entry` block to add a role.
 - **Contact:** update the visible email and both `mailto:` links (contact and project). The copy button reads its address from the contact link automatically. The footer year updates when JavaScript runs.
 - **SEO:** edit the `<title>`, description, Open Graph title/description, and author near the top of the file.
 
@@ -94,7 +94,8 @@ Search for the visible text and replace it. Comments beginning with `EDIT` or `I
 
 Included images are original, local SVG illustrations; no external photo service is used.
 
-- `perspective.svg`: abstract hero illustration. Replace it with your portrait or another image, then update the hero `<img src="images/your-photo.jpg">`, `alt`, `width`, and `height` in `index.html`. Update the caption too. The layout crops the image to fit.
+- `Profile Picture.jpeg`: your current hero portrait. Update its image source, dimensions, and alt text when replacing it.
+- `perspective.svg`: unused original abstract illustration, kept as an optional alternative. Replace it with your portrait or another image, then update the hero `<img src="images/your-photo.jpg">`, `alt`, `width`, and `height` in `index.html`. Update the caption too. The layout crops the image to fit.
 - `power-plant-placeholder.svg`: illustrated project placeholder. Add your photo as `images/power-plant.jpg`, change the project's `src` to `images/power-plant.jpg`, write accurate `alt` text, and update or remove the placeholder caption. The project frame crops the photo; adjust `object-position` in CSS if needed.
 - `favicon.svg`: small browser-tab icon. Replace with your own SVG or update the favicon link to a local PNG.
 
@@ -131,9 +132,32 @@ styles.css
 script.js
 README.md
 images/
+  Profile Picture.jpeg
   favicon.svg
   perspective.svg
   power-plant-placeholder.svg
 ```
 
 Before publishing, replace the marked placeholders, verify the email address, and check the page with keyboard Tab navigation, a narrow mobile window, and both light/dark themes. Your email address will be visible on the public site.
+
+## CV update
+
+The biography, experience, education, and interests are based on the CV supplied in November 2026. Your original CV stays local and is excluded from Git by `.gitignore`; there is no download link. Do not drag it into a GitHub browser upload or include it in a manual Netlify folder upload. A root publish directory serves any uploaded files, even unlinked PDFs. The portrait is part of the public website.
+
+The 850 MW project remains identified separately: the CV does not identify which financing corresponds to that exact project, so its description does not attribute a specific deal value to it. The LinkedIn link requires internet access; the site itself continues to work offline.
+
+## Portfolio article links
+
+“Projects in the news” in `index.html` contains linked Calcalist coverage of the OPC Hadera expansion (3 June 2026) and Globes coverage of Kesem’s financial close (11 December 2025). Summaries describe the projects as reported; they do not attribute specific responsibilities to Ohad beyond the experience already supplied in his CV. Edit each `press-card` to update its summary, publication date, or URL. External articles are in Hebrew and need an internet connection; the summaries remain available offline. No publisher images or embedded content are loaded.
+
+A third portfolio card links to TheMarker’s 1 December 2024 report, republished by Generation Capital, on Discount Bank’s NIS 450 million credit facilities for the Dekel Daya organic-waste treatment and electricity-generation project. The summary reports project facts without assigning a specific personal role.
+
+## Midnight / ember redesign
+
+The design uses charcoal gradient panels, rounded corners, orange highlights, a connecting chapter line, and a monochrome portrait rendered through CSS. Dark is the initial theme; the theme button cycles Dark → Auto (system) → Light. The OS light/dark preference applies in Auto mode. Theme preferences use a new local-storage key, `ohad-ember-theme`.
+
+Sections reveal on scroll, with staggered portfolio cards and active navigation. Reduced-motion settings disable motion. No animation library, remote font, or network dependency is used. Edit the color variables at the start of `styles.css` to customize this design.
+
+## Persistent contact header
+
+The sticky header keeps WhatsApp and email actions visible while scrolling, including on mobile. WhatsApp uses the Israeli mobile number supplied in the CV (`+972 52 515 7979`); edit `https://wa.me/972525157979` in `index.html` if you prefer another number. Email uses `mailto:Ohador98@gmail.com`. WhatsApp requires internet access. Section order is About → Experience & education → Selected portfolio → Contact.

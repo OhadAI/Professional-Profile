@@ -5,10 +5,10 @@
   var root = document.documentElement;
   var themeButton = document.querySelector('.theme-toggle');
   var themes = ['system', 'light', 'dark'];
-  var theme = 'system';
+  var theme = 'dark';
   // Some browsers block localStorage on file://. The site still works then.
   try {
-    var savedTheme = localStorage.getItem('ohad-color-theme');
+    var savedTheme = localStorage.getItem('ohad-ember-theme');
     if (themes.indexOf(savedTheme) !== -1) theme = savedTheme;
   } catch (error) { /* Fall back to the operating system preference. */ }
 
@@ -27,7 +27,7 @@
     themeButton.addEventListener('click', function () {
       theme = themes[(themes.indexOf(theme) + 1) % themes.length];
       applyTheme();
-      try { localStorage.setItem('ohad-color-theme', theme); } catch (error) { /* Optional persistence. */ }
+      try { localStorage.setItem('ohad-ember-theme', theme); } catch (error) { /* Optional persistence. */ }
     });
   }
 
@@ -80,12 +80,27 @@
         }
       });
     }, { threshold: 0.08 });
-    document.querySelectorAll('.section-grid, .project-card, .contact').forEach(function (section) {
+    document.querySelectorAll('.section-content, .project-card, .press-card, .contact').forEach(function (section, index) {
+      if (section.classList.contains('press-card')) section.style.setProperty('--reveal-delay', ((index % 3) * 90) + 'ms');
       // Keep in-view content visible immediately, including on restored scroll positions.
       if (section.getBoundingClientRect().top >= window.innerHeight) {
         section.classList.add('reveal-ready');
         observer.observe(section);
       }
     });
+  }
+  // Mark the current section as its chapter enters view.
+  if ('IntersectionObserver' in window) {
+    var chapterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          document.querySelectorAll('.site-header nav a').forEach(function (link) {
+            if (link.getAttribute('href') === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        }
+      });
+    }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
+    document.querySelectorAll('main > section[id]').forEach(function (section) { chapterObserver.observe(section); });
   }
 }());
